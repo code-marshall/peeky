@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Peeky Settings</title>
+    <style>
+      body {
+        font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #1a1a1a;
+        max-width: 560px;
+        margin: 32px auto;
+        padding: 0 20px;
+      }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      h1 .b { color: #6b46c1; }
+      .sub { color: #777; margin: 0 0 24px; }
+      .row { margin: 16px 0; }
+      label { display: block; font-weight: 600; margin-bottom: 6px; }
+      input[type="text"], input[type="password"], input[type="number"], select {
+        width: 100%; padding: 8px 10px; font-size: 14px; box-sizing: border-box;
+        border: 1px solid #ccc; border-radius: 8px;
+      }
+      .inline { display: flex; align-items: center; gap: 8px; }
+      .inline input[type="checkbox"] { width: 16px; height: 16px; }
+      .inline label { margin: 0; font-weight: 400; }
+      .hint { color: #888; font-size: 12px; margin-top: 4px; }
+      .hint a { color: #6b46c1; }
+      .half { display: flex; gap: 12px; }
+      .half > div { flex: 1; }
+      .hidden { display: none; }
+      button {
+        margin-top: 8px; padding: 9px 18px; font-size: 14px; font-weight: 600;
+        color: #fff; background: #6b46c1; border: 0; border-radius: 8px; cursor: pointer;
+      }
+      button:hover { background: #5a39a8; }
+      #status { margin-left: 12px; font-size: 13px; }
+      #status.ok { color: #16a34a; }
+      #status.err { color: #b91c1c; }
+    </style>
+  </head>
+  <body>
+    <h1><span class="b">Peeky</span> settings</h1>
+    <p class="sub">Highlight text or hold a key to get a plain-language explanation of any concept you're reading.</p>
+
+    <div class="row">
+      <label for="provider">Provider</label>
+      <select id="provider">
+        <option value="anthropic">Anthropic (Claude)</option>
+        <option value="openai">OpenAI (GPT)</option>
+        <option value="gemini">Google (Gemini)</option>
+        <option value="custom">Custom — any OpenAI-compatible API</option>
+      </select>
+    </div>
+
+    <div class="row hidden" id="baseUrlRow">
+      <label for="customBaseUrl">Base URL</label>
+      <input type="text" id="customBaseUrl" placeholder="https://openrouter.ai/api/v1" />
+      <div class="hint">OpenAI-compatible <code>/chat/completions</code> endpoint — works with OpenRouter, Groq, Together, a local server, etc.</div>
+    </div>
+
+    <div class="row">
+      <label for="apiKey">API key</label>
+      <input type="password" id="apiKey" placeholder="…" autocomplete="off" />
+      <div class="hint" id="keyHint"></div>
+    </div>
+
+    <div class="half">
+      <div class="row">
+        <label for="model">Model</label>
+        <input type="text" id="model" list="modelList" placeholder="model id" />
+        <datalist id="modelList"></datalist>
+        <div class="hint" id="modelHint"></div>
+      </div>
+      <div class="row">
+        <label for="style">Explanation style</label>
+        <select id="style">
+          <option value="concept">Explain the concept</option>
+          <option value="define">Quick definition</option>
+          <option value="eli5">Explain simply (ELI5)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Triggers</label>
+      <div class="inline"><input type="checkbox" id="enableSelectionBubble" /><label for="enableSelectionBubble">Show "explain" pill when I highlight text</label></div>
+      <div class="inline" style="margin-top:8px"><input type="checkbox" id="enableHoldToExplain" /><label for="enableHoldToExplain">Press and hold a key to explain the word under my cursor</label></div>
+      <div class="hint">A browser-wide shortcut (Ctrl/Cmd+Shift+E) also works — change it at <a href="#" id="shortcutsLink">chrome://extensions/shortcuts</a>.</div>
+    </div>
+
+    <div class="half">
+      <div class="row">
+        <label for="holdKey">Hold key</label>
+        <select id="holdKey">
+          <option value="Alt">Alt / Option</option>
+          <option value="Control">Control</option>
+          <option value="Meta">Command / Win</option>
+          <option value="Shift">Shift</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="holdMs">Hold duration (ms)</label>
+        <input type="number" id="holdMs" min="200" max="3000" step="50" />
+      </div>
+    </div>
+
+    <button id="save">Save</button><span id="status"></span>
+
+    <script src="options.js"></script>
+  </body>
+</html>
